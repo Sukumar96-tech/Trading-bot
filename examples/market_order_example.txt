@@ -1,0 +1,89 @@
+# Market Order Example
+# ====================
+# 
+# MARKET orders are executed immediately at the best available price.
+# No price parameter is required.
+#
+# Use MARKET orders when you want to:
+# - Execute immediately at current market price
+# - Buy/sell large quantities quickly
+# - Don't want to wait for a specific price
+
+## Example 1: Buy 0.01 BTC at market price
+python main.py MARKET --symbol BTCUSDT --side BUY --quantity 0.01
+
+## Example 2: Sell 0.05 ETH at market price
+python main.py MARKET --symbol ETHUSDT --side SELL --quantity 0.05
+
+## Example 3: Buy 50 BNBS at market price
+python main.py MARKET --symbol BNBUSDT --side BUY --quantity 50
+
+## Example 4: Sell 0.001 XRP at market price
+python main.py MARKET --symbol XRPUSDT --side SELL --quantity 0.001
+
+
+# Expected Output for Successful Market Order:
+# ============================================
+# 
+# 🔗 Connecting to Binance Futures Testnet...
+# ✓ Connected successfully!
+#
+# ============================================================
+# 📋 ORDER REQUEST SUMMARY
+# ============================================================
+# Symbol:      BTCUSDT
+# Side:        BUY
+# Order Type:  MARKET
+# Quantity:    0.01
+# ============================================================
+#
+# ============================================================
+# ✓ ORDER PLACED SUCCESSFULLY
+# ============================================================
+# orderId            : 1234567890
+# clientOrderId      : web_1609459200123
+# symbol             : BTCUSDT
+# side               : BUY
+# type               : MARKET
+# timeInForce        : GTC
+# quantity           : 0.01
+# price              : 0
+# executedQty        : 0.01
+# avgPrice           : 50000.5
+# status             : FILLED
+# updateTime         : 1609459200123
+# ============================================================
+
+
+# Error Example: Invalid Quantity
+# ==============================
+# 
+# Command: python main.py MARKET --symbol BTCUSDT --side BUY --quantity -0.01
+# 
+# Output:
+# ❌ Order Placement Error: Input validation failed: Invalid quantity: -0.01. Quantity must be greater than 0.
+
+
+# Error Example: Invalid Symbol
+# ============================
+# 
+# Command: python main.py MARKET --symbol BTC --side BUY --quantity 0.01
+# 
+# Output:
+# ❌ Order Placement Error: Input validation failed: Invalid symbol: BTC. Symbol too short (minimum 4 characters).
+
+
+# More MARKET Order Examples
+# ===========================
+
+# Buy 100 DOGE coins
+python main.py MARKET --symbol DOGEUSDT --side BUY --quantity 100
+
+# Sell 1 SOL
+python main.py MARKET --symbol SOLUSDT --side SELL --quantity 1
+
+# Buy 10 AVA
+python main.py MARKET --symbol AVAUSDT --side BUY --quantity 10
+
+# Sell 500 XRP
+python main.py MARKET --symbol XRPUSDT --side SELL --quantity 500

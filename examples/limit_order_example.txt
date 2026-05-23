@@ -1,0 +1,129 @@
+# Limit Order Example
+# ===================
+# 
+# LIMIT orders are placed at a specific price and wait to be filled.
+# The order will only execute if the market price reaches your specified price.
+#
+# Use LIMIT orders when you want to:
+# - Buy/sell at a specific price
+# - Wait for better prices
+# - Have more control over execution price
+# - Build positions gradually
+
+## Example 1: Buy 0.01 BTC at limit price of $49,000
+python main.py LIMIT --symbol BTCUSDT --side BUY --quantity 0.01 --price 49000
+
+## Example 2: Sell 0.05 ETH at limit price of $3,500
+python main.py LIMIT --symbol ETHUSDT --side SELL --quantity 0.05 --price 3500
+
+## Example 3: Buy 50 BNB at limit price of $600
+python main.py LIMIT --symbol BNBUSDT --side BUY --quantity 50 --price 600
+
+## Example 4: Sell 1000 XRP at limit price of $1.50
+python main.py LIMIT --symbol XRPUSDT --side SELL --quantity 1000 --price 1.50
+
+
+# Expected Output for Successful Limit Order:
+# ===========================================
+# 
+# 🔗 Connecting to Binance Futures Testnet...
+# ✓ Connected successfully!
+#
+# ============================================================
+# 📋 ORDER REQUEST SUMMARY
+# ============================================================
+# Symbol:      BTCUSDT
+# Side:        BUY
+# Order Type:  LIMIT
+# Quantity:    0.01
+# Price:       49000.0
+# ============================================================
+#
+# ============================================================
+# ✓ ORDER PLACED SUCCESSFULLY
+# ============================================================
+# orderId            : 1234567891
+# clientOrderId      : web_1609459300123
+# symbol             : BTCUSDT
+# side               : BUY
+# type               : LIMIT
+# timeInForce        : GTC
+# quantity           : 0.01
+# price              : 49000
+# executedQty        : 0
+# avgPrice           : 0
+# status             : NEW
+# updateTime         : 1609459300123
+# ============================================================
+
+
+# Error Example: Missing Price
+# ===========================
+# 
+# Command: python main.py LIMIT --symbol BTCUSDT --side BUY --quantity 0.01 --price ""
+# 
+# Output:
+# ❌ Order Placement Error: Input validation failed: Price is required for LIMIT orders
+
+
+# Error Example: Invalid Price (Zero)
+# ==================================
+# 
+# Command: python main.py LIMIT --symbol BTCUSDT --side BUY --quantity 0.01 --price 0
+# 
+# Output:
+# ❌ Order Placement Error: Input validation failed: Invalid price: 0. Price must be greater than 0.
+
+
+# Difference: MARKET vs LIMIT Orders
+# ==================================
+#
+# MARKET ORDER:
+# - Executes immediately at best available price
+# - Price not specified
+# - Status typically shows as FILLED immediately
+# - Used for quick execution
+#
+# LIMIT ORDER:
+# - Waits for your specified price
+# - Price must be specified
+# - Status shows as NEW until filled
+# - Can be cancelled if price not reached
+
+
+# Advanced LIMIT Order Examples
+# =============================
+
+# Buy Bitcoin at $48,500 (cheaper than current price)
+python main.py LIMIT --symbol BTCUSDT --side BUY --quantity 0.02 --price 48500
+
+# Sell Ethereum at $3,600 (more expensive than current price)
+python main.py LIMIT --symbol ETHUSDT --side SELL --quantity 0.1 --price 3600
+
+# Buy Binance Coin at $595
+python main.py LIMIT --symbol BNBUSDT --side BUY --quantity 25 --price 595
+
+# Sell Cardano at $0.95
+python main.py LIMIT --symbol ADAUSDT --side SELL --quantity 100 --price 0.95
+
+# Buy Solana at $150
+python main.py LIMIT --symbol SOLUSDT --side BUY --quantity 2 --price 150
+
+
+# Check Limit Order Status:
+# =========================
+# After placing a LIMIT order, check if it's been filled:
+python main.py STATUS --symbol BTCUSDT --order-id 1234567891
+
+# Cancel unfilled LIMIT orders:
+python main.py CANCEL --symbol BTCUSDT --order-id 1234567891
+
+
+# Tip: LIMIT orders on Testnet
+# =============================
+# On the Binance Futures Testnet:
+# - Prices change constantly
+# - Use recent market prices for better fills
+# - Order may stay pending if price moves against you
+# - You can cancel and retry with different prices
+# - Good for practicing order placement strategies
